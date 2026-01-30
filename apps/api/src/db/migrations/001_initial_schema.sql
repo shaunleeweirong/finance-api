@@ -1,8 +1,6 @@
 -- 001_initial_schema.sql
 -- Full initial schema for finance-data-api
 
-BEGIN;
-
 -- ============================================================
 -- 1. companies
 -- ============================================================
@@ -120,8 +118,8 @@ CREATE TABLE institutional_holdings (
 -- ============================================================
 CREATE TABLE users (
   id SERIAL PRIMARY KEY,
-  email VARCHAR(255) UNIQUE,
-  password_hash VARCHAR(255),
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
   plan VARCHAR(20) DEFAULT 'free',
   stripe_customer_id VARCHAR(50),
   created_at TIMESTAMP DEFAULT NOW(),
@@ -134,7 +132,7 @@ CREATE TABLE users (
 CREATE TABLE api_keys (
   id SERIAL PRIMARY KEY,
   user_id INTEGER NOT NULL REFERENCES users(id),
-  key_hash VARCHAR(64) UNIQUE,
+  key_hash VARCHAR(64) UNIQUE NOT NULL,
   key_prefix VARCHAR(8),
   name VARCHAR(100),
   is_active BOOLEAN DEFAULT true,
@@ -163,4 +161,3 @@ CREATE INDEX idx_financial_ratios_company_period ON financial_ratios(company_id,
 CREATE INDEX idx_api_keys_key_hash ON api_keys(key_hash);
 CREATE INDEX idx_api_usage_key_timestamp ON api_usage(api_key_id, timestamp);
 
-COMMIT;
