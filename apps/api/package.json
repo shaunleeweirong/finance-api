@@ -8,21 +8,28 @@
     "start": "node dist/server.js",
     "test": "vitest",
     "migrate": "tsx scripts/migrate.ts",
-    "sync": "tsx scripts/sync.ts"
+    "sync": "tsx scripts/sync.ts",
+    "bulk-load": "tsx scripts/bulk-load.ts",
+    "seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
-    "fastify": "^5.0.0",
     "@fastify/cors": "^10.0.0",
-    "pg": "^8.13.0",
-    "ioredis": "^5.4.0",
+    "bcrypt": "^6.0.0",
     "dotenv": "^16.4.0",
+    "fastify": "^5.0.0",
+    "ioredis": "^5.4.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.13.0",
+    "stripe": "^20.3.0",
     "zod": "^3.23.0"
   },
   "devDependencies": {
-    "typescript": "^5.6.0",
-    "tsx": "^4.19.0",
-    "vitest": "^2.1.0",
+    "@types/bcrypt": "^6.0.0",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^22.0.0",
-    "@types/pg": "^8.11.0"
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
   }
 }
